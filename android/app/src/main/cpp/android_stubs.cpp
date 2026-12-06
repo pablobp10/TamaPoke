@@ -90,6 +90,6 @@ __attribute__((weak)) bool backupRestore() { return false; }
 __attribute__((weak)) bool backupSave(uint32_t) { return false; }
 
 __attribute__((weak)) bool wifiHasCreds() { return false; }
-__attribute__((weak)) const char *phoneStepsCode() { return ""; }
-__attribute__((weak)) bool netRadioTake() { return false; }
+__attribute__((weak)) uint16_t phoneStepsCode() { return 0; }
+__attribute__((weak)) void netRadioTake() {}
 __attribute__((weak)) void netRadioGive() {}
