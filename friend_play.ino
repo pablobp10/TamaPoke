@@ -386,7 +386,7 @@ static void fpTrChoose(int idx, uint32_t now) {
 }
 
 // no quiero (o me voy): antes de guardar el suyo, sin cambios
-static void fpTrCancel(uint8_t why) {
+void fpTrCancel(uint8_t why) {
   if (!fpTr.active()) return;
   fpIO.fi = fpTrFi;
   fpTr.cancel(fpIO, why);

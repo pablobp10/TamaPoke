@@ -713,7 +713,7 @@ static int menuHit(int16_t x, int16_t y) {
 }
 
 // marcador de arriba mientras se juega: el tiempo, o quien va y su marca
-static void drawHud() {
+void drawHud() {
   char a[24];
   hudBox();
   if (!byTurns()) {
