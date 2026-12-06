@@ -586,6 +586,7 @@ void setup() {
 
   lastInteract = lastUserAt = millis();
 }
+#endif // TAMAPOKE_ANDROID setup (partial)
 
 // carga/descarga el sprite de SD cuando cambia la especie
 void ensureMon() {
@@ -608,7 +609,6 @@ void ensureMon() {
     if (!pmd.loaded) mon.load(pet.speciesId, pet.shiny);  // respaldo: B/N
   }
 }
-#endif // TAMAPOKE_ANDROID setup
 
 // el resto de HEALTH (el latido y la consola), para ver en la placa lo que va justo: lo minimo que
 // les ha quedado libre a la pila del bucle (8 KB; la sincronizacion del ajedrez hace TLS aqui) y a
