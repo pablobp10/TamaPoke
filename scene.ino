@@ -647,7 +647,7 @@ void drawPartyHat(int x, int y) {
   gfx->fillCircle(x + 2, y - 42, 6, C565(0xf0, 0x60, 0xa0));
 }
 
-static void heartShape(int x, int y, int r, uint16_t c) {
+void heartShape(int x, int y, int r, uint16_t c) {
   gfx->fillCircle(x - r / 2, y, r * 6 / 10, c);
   gfx->fillCircle(x + r / 2, y, r * 6 / 10, c);
   gfx->fillTriangle(x - r - 1, y + r / 6, x + r + 1, y + r / 6, x, y + r + r / 3, c);

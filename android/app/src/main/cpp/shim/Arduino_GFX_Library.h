@@ -71,3 +71,11 @@ class Arduino_DataBus {};
 class Arduino_ESP32QSPI : public Arduino_DataBus { public: Arduino_ESP32QSPI(int,int,int,int,int,int){} };
 class Arduino_CO5300 { public: Arduino_CO5300(void*,int,int,int,int,int,int,int,int){} };
 
+
+#ifndef RGB565_BLACK
+#define RGB565_BLACK 0x0000
+#define RGB565_WHITE 0xFFFF
+#define RGB565_RED   0xF800
+#define RGB565_GREEN 0x07E0
+#define RGB565_BLUE  0x001F
+#endif

@@ -65,6 +65,9 @@ static const uint8_t u8g2_font_tp_zh12_stub[] = {0};
 #include "walltime.h"
 #include "config.h"
 #include <Preferences.h>
+#ifdef TAMAPOKE_ANDROID
+#include "auto_forward_decls.inc"
+#endif
 
 // Version del firmware. Subir este numero en cada release (y manifest.json para
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
