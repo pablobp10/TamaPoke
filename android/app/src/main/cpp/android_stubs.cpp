@@ -161,3 +161,6 @@ __attribute__((weak)) void mailUnlock() {}
 __attribute__((weak)) bool photoAdd(const FriendPhoto&) { return false; }
 __attribute__((weak)) int photoCount() { return 0; }
 __attribute__((weak)) bool photoGet(int, FriendPhoto&) { return false; }
+
+__attribute__((weak)) bool mailSend(uint64_t, MailMsg, uint32_t*, bool) { return false; }
+__attribute__((weak)) bool mailPeekArrival(MailMsg&, uint8_t) { return false; }
