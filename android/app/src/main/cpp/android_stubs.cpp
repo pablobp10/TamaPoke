@@ -131,7 +131,6 @@ static LinkPair _dummyPair{};
 __attribute__((weak)) const LinkPair &linkPairing() { return _dummyPair; }
 __attribute__((weak)) uint64_t linkSelfId() { return 0; }
 __attribute__((weak)) void linkTouch() {}
-__attribute__((weak)) bool linkActive() { return false; }
 __attribute__((weak)) const char *linkSelfName() { return ""; }
 __attribute__((weak)) const char *linkPeerName() { return ""; }
 __attribute__((weak)) uint8_t linkState() { return 0; }
