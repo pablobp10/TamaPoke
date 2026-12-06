@@ -10,7 +10,6 @@
 Arduino_GFX *g_gfx = nullptr;
 volatile bool g_dirty = true;
 
-static uint16_t *g_fb = nullptr;
 static int g_w = 466;
 static int g_h = 466;
 static bool g_inited = false;
@@ -55,9 +54,7 @@ static void drawFramePlaceholder() {
 void app_init(const char *filesDir) {
     (void)filesDir;
     if (g_inited) return;
-    g_fb = new uint16_t[g_w * g_h];
-    memset(g_fb, 0, g_w * g_h * sizeof(uint16_t));
-    g_gfx = new Arduino_Canvas(g_w, g_h, g_fb);
+    g_gfx = new Arduino_GFX(g_w, g_h);
     g_gfx->begin();
     gfx = g_gfx; // wire firmware global to our framebuffer
     pet.begin();
