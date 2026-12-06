@@ -113,3 +113,13 @@ static EspClass ESP;
 #define log_e(...) do{}while(0)
 #define log_w(...) do{}while(0)
 
+#define IRAM_ATTR
+#define DRAM_ATTR
+#ifndef portTICK_PERIOD_MS
+#define portTICK_PERIOD_MS 1
+#endif
+static inline uint32_t uxTaskGetStackHighWaterMark(void*) { return 9999; }
+static inline uint32_t xTaskGetTickCount() { return millis(); }
+typedef void* TaskHandle_t;
+
+

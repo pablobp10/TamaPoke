@@ -4,8 +4,17 @@
 
 #include "TamaPoke.ino"
 
-// Other .ino files (alphabetical, matching Arduino behavior). Hardware-only files are
-// internally guarded with TAMAPOKE_ANDROID.
+// Helpers first (other .ino files depend on these).
+#include "text.ino"
+#include "pet_anim.ino"
+#include "render.ino"
+#include "scene.ino"
+#include "screens.ino"
+#include "touch.ino"
+#include "pokedex.ino"
+#include "shop.ino"
+
+// Feature UI (alphabetical-ish among themselves)
 #include "console.ino"
 #include "farm_ui.ino"
 #include "friend_play.ino"
@@ -15,13 +24,5 @@
 #include "gyms.ino"
 #include "link_ui.ino"
 #include "mail_ui.ino"
-#include "pet_anim.ino"
-#include "pokedex.ino"
-#include "render.ino"
-#include "scene.ino"
-#include "screens.ino"
-#include "shop.ino"
 #include "sports.ino"
-#include "text.ino"
-#include "touch.ino"
 #include "wifi_ui.ino"

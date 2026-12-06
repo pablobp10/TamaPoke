@@ -16,7 +16,7 @@ __attribute__((weak)) void renderFriends() {}
 __attribute__((weak)) void renderStandby() {}
 __attribute__((weak)) void netSleepGive() {}
 
-volatile bool gTouchIrq = false;
+// gTouchIrq defined in TamaPoke.ino / touch path
 
 // Entry points (weak so real implementations in .ino bundle override them)
 __attribute__((weak)) void renderShop() {}

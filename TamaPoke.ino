@@ -24,6 +24,7 @@
 #else
 #include "shim/Arduino_GFX_Library.h"
 #include "shim/pin_config.h"
+#include "shim/ImuDrv.hpp"
 // Font stubs (real zhfont is huge; CJK rendering TODO on Android)
 static const uint8_t u8g2_font_tp_zh16_stub[] = {0};
 static const uint8_t u8g2_font_tp_zh12_stub[] = {0};
@@ -603,6 +604,7 @@ void ensureMon() {
     if (!pmd.loaded) mon.load(pet.speciesId, pet.shiny);  // respaldo: B/N
   }
 }
+#endif // TAMAPOKE_ANDROID setup
 
 // el resto de HEALTH (el latido y la consola), para ver en la placa lo que va justo: lo minimo que
 // les ha quedado libre a la pila del bucle (8 KB; la sincronizacion del ajedrez hace TLS aqui) y a
