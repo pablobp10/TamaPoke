@@ -134,11 +134,26 @@ void learnFaceUp() {
   }
 }
 
+#ifdef TAMAPOKE_ANDROID
+static volatile bool g_androidTouchPending = false;
+static volatile int16_t g_androidTouchX = 0, g_androidTouchY = 0;
+static volatile bool g_androidTouchDown = false;
+void androidSetTouch(int16_t x, int16_t y, bool down) {
+  g_androidTouchX = x; g_androidTouchY = y; g_androidTouchDown = down; g_androidTouchPending = true;
+}
+#endif
+
 // el toque se resuelve al LEVANTAR el dedo para distinguir tap de deslizar
 void handleTouch() {
   static uint32_t lastPoll = 0;
   if (millis() - lastPoll < 20) return;  // 50 Hz le sobra a un dedo
   lastPoll = millis();
+#ifdef TAMAPOKE_ANDROID
+  if (!g_androidTouchPending && !wasPressed) return;
+  g_androidTouchPending = false;
+  int16_t x = g_androidTouchX, y = g_androidTouchY;
+  bool pressed = g_androidTouchDown;
+#else
   // solo tocamos el bus si el chip aviso por INT o si el dedo sigue abajo (hay
   // que detectar el levantamiento). Leer el CST9217 dormido se colgaba ~1s y
   // congelaba el loop entero; SensorLib no respeta el timeout de Wire.
@@ -167,6 +182,7 @@ void handleTouch() {
   if (Wire.endTransmission() != 0) return;  // no responde: se reintenta en 20 ms
   int16_t x, y;
   bool pressed = touch.getPoint(&x, &y, 1) > 0;
+#endif
 
   if (pressed && !wasPressed) {  // empieza el gesto
     tX0 = tXl = x;
