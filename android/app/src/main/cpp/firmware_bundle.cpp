@@ -60,3 +60,8 @@ void flushIfDue();
 #include "mail_ui.ino"
 #include "sports.ino"
 #include "wifi_ui.ino"
+
+// Android-only bootstrap (runs inside firmware TU so it can call .ino globals/functions)
+extern "C" void androidFirmwareBoot() {
+    ensureMon();
+}

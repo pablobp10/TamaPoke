@@ -21,6 +21,7 @@ extern void androidSetTouch(int16_t x, int16_t y, bool down);
 extern void handleTouch();
 extern bool render();
 void tamapoke_set_mons_root(const char *filesDir);
+extern "C" void androidFirmwareBoot();
 
 static uint16_t rgb565(uint8_t r, uint8_t g, uint8_t b) {
     return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3));
@@ -59,7 +60,7 @@ void app_init(const char *filesDir) {
     g_gfx->begin();
     gfx = g_gfx; // wire firmware global to our framebuffer
     pet.begin();
-    // ensureMon() is defined inside firmware bundle; render() will still draw UI.
+    androidFirmwareBoot();
     if (!render()) drawFramePlaceholder();
     g_inited = true;
     LOGI("Pet loaded: species=%d age=%lu", (int)pet.speciesId, (unsigned long)pet.ageMinutes);
