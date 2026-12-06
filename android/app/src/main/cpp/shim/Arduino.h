@@ -48,8 +48,8 @@ public:
 // Avoid min/max macros breaking std::min/std::max in C++ sources.
 #ifdef __cplusplus
 #include <type_traits>
-template<typename A, typename B> static inline auto _tp_min(A a, B b) -> decltype(a<b?a:b) { return a<b?a:b; }
-template<typename A, typename B> static inline auto _tp_max(A a, B b) -> decltype(a>b?a:b) { return a>b?a:b; }
+template<typename A, typename B> static inline auto _tp_min(A a, B b) -> typename std::common_type<A,B>::type { return (a<b)?(A)a:(B)b; }
+template<typename A, typename B> static inline auto _tp_max(A a, B b) -> typename std::common_type<A,B>::type { return (a>b)?(A)a:(B)b; }
 #ifndef min
 #define min(a,b) _tp_min((a),(b))
 #endif

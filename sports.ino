@@ -208,7 +208,7 @@ void sportsMarks(float out[2]) {  // las de la ultima prueba de gimnasio (gyms.i
 }
 
 // torneo: se sortean los rivales y se decide ya como le va a cada uno; luego solo se ve
-static void startEvent(uint8_t ev) {
+void startEvent(uint8_t ev) {
   chEv = ev;
   chGym = false;
   pickRivals();
