@@ -1041,7 +1041,9 @@ void updateBrightness(uint32_t now) {
   static uint8_t current = 255;
   if (target != current) {
     current = target;
+#ifndef TAMAPOKE_ANDROID
     panel->setBrightness(target);
+#endif
   }
 }
 
