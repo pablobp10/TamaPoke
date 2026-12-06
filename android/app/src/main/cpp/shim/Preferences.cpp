@@ -53,6 +53,7 @@ bool Preferences::isKey(const char *key) { return kv.find(key ? key : "") != kv.
 static std::string toBytes(const void *p, size_t n) { return std::string((const char*)p, n); }
 size_t Preferences::putBytes(const char *key, const void *value, size_t len) { kv[key?key:""] = toBytes(value,len); dirty=true; return len; }
 size_t Preferences::putUChar(const char *k,uint8_t v){ return putBytes(k,&v,sizeof(v)); }
+size_t Preferences::putChar(const char *k,int8_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putShort(const char *k,int16_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putUShort(const char *k,uint16_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putInt(const char *k,int32_t v){ return putBytes(k,&v,sizeof(v)); }
@@ -68,6 +69,7 @@ template<typename T> static T getT(const std::map<std::string,std::string>&kv,co
     auto it=kv.find(key?key:""); if(it==kv.end()||it->second.size()!=sizeof(T)) return def; T v; memcpy(&v,it->second.data(),sizeof(T)); return v;
 }
 uint8_t  Preferences::getUChar(const char *k,uint8_t d){ return getT(kv,k,d); }
+int8_t   Preferences::getChar(const char *k,int8_t d){ return getT(kv,k,d); }
 int16_t  Preferences::getShort(const char *k,int16_t d){ return getT(kv,k,d); }
 uint16_t Preferences::getUShort(const char *k,uint16_t d){ return getT(kv,k,d); }
 int32_t  Preferences::getInt(const char *k,int32_t d){ return getT(kv,k,d); }

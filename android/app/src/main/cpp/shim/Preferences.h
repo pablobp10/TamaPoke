@@ -15,6 +15,7 @@ public:
     bool isKey(const char *key);
 
     size_t putUChar(const char *key, uint8_t value);
+    size_t putChar(const char *key, int8_t value);
     size_t putShort(const char *key, int16_t value);
     size_t putUShort(const char *key, uint16_t value);
     size_t putInt(const char *key, int32_t value);
@@ -28,6 +29,7 @@ public:
     size_t putBytes(const char *key, const void *value, size_t len);
 
     uint8_t  getUChar(const char *key, uint8_t def = 0);
+    int8_t   getChar(const char *key, int8_t def = 0);
     int16_t  getShort(const char *key, int16_t def = 0);
     uint16_t getUShort(const char *key, uint16_t def = 0);
     int32_t  getInt(const char *key, int32_t def = 0);
