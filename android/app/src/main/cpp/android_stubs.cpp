@@ -117,3 +117,48 @@ __attribute__((weak)) bool mailFriendReady(uint64_t) { return false; }
 __attribute__((weak)) bool mailPopArrivalId(uint32_t) { return false; }
 __attribute__((weak)) int memoirCount() { return 0; }
 __attribute__((weak)) bool memoirGet(int, MemRec&) { return false; }
+
+#include "photos.h"
+
+// link extras
+__attribute__((weak)) int linkFriendNearby(uint8_t) { return -1; }
+__attribute__((weak)) bool linkFriendRam(uint8_t) { return false; }
+__attribute__((weak)) bool linkFriendTakeDay(uint8_t, uint8_t) { return false; }
+__attribute__((weak)) uint8_t linkNearbyCount() { return 0; }
+static LinkPeer _dummyPeer{};
+__attribute__((weak)) const LinkPeer &linkNearby(uint8_t) { return _dummyPeer; }
+static LinkPair _dummyPair{};
+__attribute__((weak)) const LinkPair &linkPairing() { return _dummyPair; }
+__attribute__((weak)) uint64_t linkSelfId() { return 0; }
+__attribute__((weak)) void linkTouch() {}
+__attribute__((weak)) bool linkActive() { return false; }
+__attribute__((weak)) const char *linkSelfName() { return ""; }
+__attribute__((weak)) const char *linkPeerName() { return ""; }
+__attribute__((weak)) uint8_t linkState() { return 0; }
+__attribute__((weak)) bool linkFriendAdd(const LinkPeer&) { return false; }
+__attribute__((weak)) void linkFriendDelete(uint8_t) {}
+__attribute__((weak)) void linkFriendRename(uint8_t, const char*) {}
+__attribute__((weak)) void linkUnpair() {}
+__attribute__((weak)) void linkConnect(uint8_t) {}
+__attribute__((weak)) void linkAccept() {}
+__attribute__((weak)) bool linkPairReq(uint8_t) { return false; }
+__attribute__((weak)) void linkResume() {}
+__attribute__((weak)) void linkEnsure() {}
+__attribute__((weak)) void linkService(uint32_t) {}
+
+// mailbox extras
+__attribute__((weak)) bool mailBoxFromWire(const uint8_t*, size_t, MailBox&) { return false; }
+__attribute__((weak)) size_t mailBoxToWire(const MailBox&, uint8_t*, size_t) { return 0; }
+__attribute__((weak)) bool mailFindArrival(uint8_t, MailMsg&, uint8_t) { return false; }
+__attribute__((weak)) void mailLock() {}
+__attribute__((weak)) void mailMyBox(MailBox&) {}
+__attribute__((weak)) bool mailOutCancel(uint32_t) { return false; }
+__attribute__((weak)) uint8_t mailOutCount(uint64_t) { return 0; }
+__attribute__((weak)) bool mailOutHas(uint32_t) { return false; }
+__attribute__((weak)) void mailSetFriendBox(uint64_t, const MailBox&) {}
+__attribute__((weak)) void mailUnlock() {}
+
+// photos
+__attribute__((weak)) bool photoAdd(const FriendPhoto&) { return false; }
+__attribute__((weak)) int photoCount() { return 0; }
+__attribute__((weak)) bool photoGet(int, FriendPhoto&) { return false; }
