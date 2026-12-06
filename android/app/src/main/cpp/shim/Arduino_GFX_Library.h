@@ -35,6 +35,7 @@ public:
     void setTextColor(uint16_t c, uint16_t bg) { textcolor = c; textbgcolor = bg; textbg = true; }
     void setTextSize(uint8_t s) { textsize = s ? s : 1; }
     void setFont(const void *f = nullptr) { font = f; /* custom fonts TODO */ }
+    void setUTF8Print(bool) {}
     void print(const char *s);
     void print(const String &s);
     void print(int v);

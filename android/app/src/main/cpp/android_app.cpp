@@ -81,7 +81,6 @@ void app_init(const char *filesDir) {
     g_gfx->begin();
     if (!g_inited) {
         pet.begin();
-        pet.load();
         g_inited = true;
         LOGI("Pet loaded: species=%d age=%lu", (int)pet.speciesId, (unsigned long)pet.ageMinutes);
     }
@@ -89,13 +88,16 @@ void app_init(const char *filesDir) {
     drawFrame();
 }
 
+extern bool render(); // from render.ino
 void app_tick(uint64_t nowMs) {
     if (!g_inited) return;
-    pet.tick();
-    uint32_t now = (uint32_t)nowMs;
-    if ((uint32_t)(now - g_lastDrawMs) >= 500) {
-        g_lastDrawMs = now;
-        drawFrame();
+    pet.update(millis());
+    // Try the real render; fallback to placeholder if it does nothing.
+    if (!render()) {
+        uint32_t now = (uint32_t)nowMs;
+        if ((uint32_t)(now - g_lastDrawMs) >= 500) { g_lastDrawMs = now; drawFrame(); }
+    } else {
+        g_dirty = true;
     }
 }
 
