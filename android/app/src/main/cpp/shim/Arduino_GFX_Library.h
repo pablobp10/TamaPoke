@@ -63,3 +63,10 @@ protected:
     inline bool inBounds(int16_t x, int16_t y) const { return x >= 0 && x < _w && y >= 0 && y < _h; }
     inline void rawPixel(int16_t x, int16_t y, uint16_t color) { if ((unsigned)x < (unsigned)_w && (unsigned)y < (unsigned)_h) fb[y*_w + x] = color; }
 };
+
+// Aliases so firmware code that refers to Arduino_Canvas compiles against the shim.
+using Arduino_Canvas = Arduino_GFX;
+class Arduino_DataBus {};
+class Arduino_ESP32QSPI : public Arduino_DataBus { public: Arduino_ESP32QSPI(int,int,int,int,int,int){} };
+class Arduino_CO5300 { public: Arduino_CO5300(void*,int,int,int,int,int,int,int,int){} };
+

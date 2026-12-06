@@ -10,9 +10,10 @@
 static const int16_t SCREEN_W = 466;
 static const int16_t SCREEN_H = 466;
 
-Arduino_GFX *g_gfx = nullptr;
+extern Pet pet;
+extern Arduino_GFX *gfx;
+Arduino_GFX *g_gfx = nullptr; // alias exposed for JNI
 volatile bool g_dirty = true;
-static Pet g_pet;
 static bool g_inited = false;
 static uint32_t g_lastDrawMs = 0;
 
@@ -31,7 +32,7 @@ static void drawFrame() {
     g_gfx->setCursor(20, 20);
     g_gfx->print("TamaPoke Android");
 
-    const char *name = (g_pet.speciesId >= 1 && g_pet.speciesId <= DEX_COUNT) ? dexName(g_pet.speciesId) : "Huevo";
+    const char *name = (pet.speciesId >= 1 && pet.speciesId <= DEX_COUNT) ? dexName(pet.speciesId) : "Huevo";
     g_gfx->setTextSize(2);
     g_gfx->setTextColor(rgb565(180, 255, 180));
     g_gfx->setCursor(20, 60);
@@ -49,19 +50,19 @@ static void drawFrame() {
         snprintf(buf, sizeof(buf), " %d", v);
         g_gfx->setCursor(bx + bw + 8, y); g_gfx->print(buf);
     };
-    bar(110, "FOOD", g_pet.fullness, rgb565(255,160,60));
-    bar(140, "JOY ", g_pet.joy,      rgb565(255,220,60));
-    bar(170, "ENE ", g_pet.energy,   rgb565(80,200,255));
-    bar(200, "HYG ", g_pet.hygiene,  rgb565(120,255,140));
+    bar(110, "FOOD", pet.fullness, rgb565(255,160,60));
+    bar(140, "JOY ", pet.joy,      rgb565(255,220,60));
+    bar(170, "ENE ", pet.energy,   rgb565(80,200,255));
+    bar(200, "HYG ", pet.hygiene,  rgb565(120,255,140));
 
     g_gfx->setTextSize(2);
     g_gfx->setTextColor(rgb565(160,160,160));
     g_gfx->setCursor(20, 250);
-    snprintf(buf, sizeof(buf), "Peso %d  Edad %lum", g_pet.weight, (unsigned long)g_pet.ageMinutes);
+    snprintf(buf, sizeof(buf), "Peso %d  Edad %lum", pet.weight, (unsigned long)pet.ageMinutes);
     g_gfx->print(buf);
 
     g_gfx->setCursor(20, 280);
-    snprintf(buf, sizeof(buf), "Shiny %s  Dormido %s", g_pet.shiny ? "SI" : "no", g_pet.sleeping ? "SI" : "no");
+    snprintf(buf, sizeof(buf), "Shiny %s  Dormido %s", pet.shiny ? "SI" : "no", pet.sleeping ? "SI" : "no");
     g_gfx->print(buf);
 
     g_gfx->setTextColor(rgb565(120,120,140));
@@ -76,12 +77,13 @@ static void drawFrame() {
 void app_init(const char *filesDir) {
     (void)filesDir;
     if (!g_gfx) g_gfx = new Arduino_GFX(SCREEN_W, SCREEN_H);
+    gfx = g_gfx;
     g_gfx->begin();
     if (!g_inited) {
-        g_pet.begin();
-        g_pet.load();
+        pet.begin();
+        pet.load();
         g_inited = true;
-        LOGI("Pet loaded: species=%d age=%lu", (int)g_pet.speciesId, (unsigned long)g_pet.ageMinutes);
+        LOGI("Pet loaded: species=%d age=%lu", (int)pet.speciesId, (unsigned long)pet.ageMinutes);
     }
     g_dirty = true;
     drawFrame();
@@ -89,7 +91,7 @@ void app_init(const char *filesDir) {
 
 void app_tick(uint64_t nowMs) {
     if (!g_inited) return;
-    g_pet.tick();
+    pet.tick();
     uint32_t now = (uint32_t)nowMs;
     if ((uint32_t)(now - g_lastDrawMs) >= 500) {
         g_lastDrawMs = now;
@@ -102,7 +104,7 @@ void app_touch(int action, int x, int y) {
     // TODO: map to original touch handlers (pet_anim/screens/touch.ino).
     // Minimal proof: tap toggles sleep.
     if (action == 0) {
-        g_pet.sleeping = !g_pet.sleeping;
+        pet.sleeping = !pet.sleeping;
         g_dirty = true;
         drawFrame();
     }

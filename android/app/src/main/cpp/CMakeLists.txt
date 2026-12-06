@@ -14,6 +14,9 @@ add_library(tamapoke SHARED
     shim/Preferences.cpp
     android_app.cpp
     stubs.cpp
+    android_stubs.cpp
+    sdmon_stub.cpp
+    firmware_bundle.cpp
 
     # --- Original game logic (portable C++ modules) ---
     ${FW_ROOT}/pet.cpp

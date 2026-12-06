@@ -1,3 +1,4 @@
+#ifndef TAMAPOKE_ANDROID
 // Pagina "见面": encontrar otra placa (ESP-NOW, link.cpp) y hacerse amigos. De momento solo la
 // conexion: los juegos entre placas vendran despues.
 // (pestaña de TamaPoke.ino: Arduino la une al final del principal)
@@ -271,3 +272,5 @@ void linkSwipe(int dir) {
   if (lkAskPid) { lkAskPid = 0; return; }  // deslizar cancela la pregunta
   if (dir > 0) closeLink();  // a la derecha: vuelta a actividades
 }
+
+#endif // TAMAPOKE_ANDROID

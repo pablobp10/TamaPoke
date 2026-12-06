@@ -10,6 +10,7 @@
 // Los sprites y la tabla de especies se generan con tools/sprites.py (emit).
 
 #include <Arduino.h>
+#ifndef TAMAPOKE_ANDROID
 #include <Wire.h>
 #include "Arduino_GFX_Library.h"
 #include "TouchDrvCSTXXX.hpp"
@@ -20,6 +21,15 @@
 #include <nvs.h>  // nvs_get_stats (HEALTH)
 #include <driver/gpio.h>
 #include "pin_config.h"
+#else
+#include "shim/Arduino_GFX_Library.h"
+#include "shim/pin_config.h"
+// Font stubs (real zhfont is huge; CJK rendering TODO on Android)
+static const uint8_t u8g2_font_tp_zh16_stub[] = {0};
+static const uint8_t u8g2_font_tp_zh12_stub[] = {0};
+#define u8g2_font_tp_zh16 u8g2_font_tp_zh16_stub
+#define u8g2_font_tp_zh12 u8g2_font_tp_zh12_stub
+#endif
 #include "species.h"
 #include "dex.h"
 #include "pet.h"
@@ -64,14 +74,27 @@
 #define FW_BUILD ""
 #endif
 
+#ifndef TAMAPOKE_ANDROID
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
 Arduino_CO5300 *panel = new Arduino_CO5300(
   bus, LCD_RESET, 0 /*rotation*/, LCD_WIDTH, LCD_HEIGHT, 6, 0, 0, 0);
 // Framebuffer completo en PSRAM: dibujamos todo y hacemos flush() (sin parpadeo)
 Arduino_Canvas *gfx = new Arduino_Canvas(LCD_WIDTH, LCD_HEIGHT, panel);
-
 TouchDrvCST92xx touch;
+#else
+// Android: gfx is provided by the JNI bridge (RGB565 software framebuffer).
+extern Arduino_GFX *g_gfx;
+Arduino_GFX *gfx = nullptr; // set in android_app.cpp
+struct TouchDrvStub {
+  bool begin(void*,int=0,int=0){return false;}
+  bool isPressed(){return false;}
+  uint8_t getPoint(int16_t* x,int16_t* y,uint8_t=1){(void)x;(void)y;return 0;}
+  // SensorLib variants
+  template<typename T> uint8_t getPoint(T* pts, uint8_t n=1){ (void)pts; (void)n; return 0; }
+};
+TouchDrvStub touch;
+#endif
 // fuente CJK activa: de momento siempre false, la carga llegara con el
 // soporte de japones/coreano/chino (ver PR #13)
 bool gCjkFont = false;
@@ -420,6 +443,7 @@ uint8_t gReqSize = 1;        // ultimo tamano pedido (textW lo restaura)
 bool screenKeyValid = false;  // (el renderer del host lo invalida entre escenas)
 uint32_t lastScreenKey = 0;
 
+#ifndef TAMAPOKE_ANDROID
 void setup() {
   Serial.setRxBufferSize(8192);  // la transferencia a SD llega en bloques de 2 KB
   Serial.begin(115200);
@@ -584,6 +608,7 @@ void ensureMon() {
 // les ha quedado libre a la pila del bucle (8 KB; la sincronizacion del ajedrez hace TLS aqui) y a
 // la de la tarea de red, la PSRAM libre (sprites, fondo, descargas) y las entradas usadas de la NVS:
 // con esta tabla de particiones son 20 KB, y si se llena los guardados fallan sin avisar
+#ifndef TAMAPOKE_ANDROID
 void printMemHealth() {
   nvs_stats_t nv = {};
   nvs_get_stats(nullptr, &nv);
@@ -592,6 +617,9 @@ void printMemHealth() {
                 (unsigned)nv.used_entries, (unsigned)nv.total_entries);
 }
 
+#endif // TAMAPOKE_ANDROID setup
+
+#ifndef TAMAPOKE_ANDROID
 void loop() {
   uint32_t now = millis();
   pet.update(now);
@@ -1050,3 +1078,4 @@ void idleWait(PowerCtx c) {
   }
   delay(idleDelayMs(c));
 }
+#endif // TAMAPOKE_ANDROID loop

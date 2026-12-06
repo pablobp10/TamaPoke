@@ -1,3 +1,4 @@
+#ifndef TAMAPOKE_ANDROID
 // Consola serie: provision de la SD y ordenes de depuracion (SHOT, PTS, ...).
 // (pestaña de TamaPoke.ino: Arduino la une al final del principal)
 
@@ -789,3 +790,5 @@ void consoleGuest(String a) {
   }
   Serial.println("DONE");
 }
+
+#endif // TAMAPOKE_ANDROID

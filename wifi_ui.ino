@@ -1,3 +1,4 @@
+#ifndef TAMAPOKE_ANDROID
 // Portal Wi-Fi, sincronizacion del ajedrez y ordenes de Stack-chan.
 // (pestaña de TamaPoke.ino: Arduino la une al final del principal)
 
@@ -75,3 +76,5 @@ void stackchanService() {
   stackchanTool(pet, c.tool, c.a, c.b, ctx, out, sizeof(out));
   netGiveResult(c.seq, out);
 }
+
+#endif // TAMAPOKE_ANDROID
