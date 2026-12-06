@@ -25,6 +25,7 @@
 #include "shim/Arduino_GFX_Library.h"
 #include "shim/pin_config.h"
 #include "shim/ImuDrv.hpp"
+#include "shim/Wire.h"
 // Font stubs (real zhfont is huge; CJK rendering TODO on Android)
 static const uint8_t u8g2_font_tp_zh16_stub[] = {0};
 static const uint8_t u8g2_font_tp_zh12_stub[] = {0};

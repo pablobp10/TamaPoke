@@ -107,7 +107,7 @@ static inline void esp_deep_sleep_start() {}
 
 // Common ESP32 stubs
 static inline uint32_t ESP_getFreeHeap() { return 999999; }
-struct EspClass { uint32_t getFreeHeap() { return 999999; } uint32_t getFreePsram() { return 999999; } };
+struct EspClass { uint32_t getFreeHeap() { return 999999; } uint32_t getFreePsram() { return 999999; } void restart(){} };
 static EspClass ESP;
 #define log_i(...) do{}while(0)
 #define log_e(...) do{}while(0)

@@ -47,6 +47,12 @@ public:
     void println(unsigned long v);
     void getTextBounds(const char *str, int16_t x, int16_t y, int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h);
 
+    void draw16bitRGBBitmap(int16_t x, int16_t y, const uint16_t *bitmap, int16_t w, int16_t h) {
+        for(int16_t j=0;j<h;j++) for(int16_t i=0;i<w;i++) rawPixel(x+i,y+j,bitmap[j*w+i]);
+    }
+    void draw16bitRGBBitmap(int16_t x, int16_t y, uint16_t *bitmap, int16_t w, int16_t h) {
+        draw16bitRGBBitmap(x,y,(const uint16_t*)bitmap,w,h);
+    }
     void flush() { /* framebuffer is read directly by JNI */ }
     uint16_t *getFramebuffer() { return fb; }
     int16_t width() const { return _w; }
