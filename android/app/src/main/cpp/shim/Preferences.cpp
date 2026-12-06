@@ -53,9 +53,12 @@ bool Preferences::isKey(const char *key) { return kv.find(key ? key : "") != kv.
 static std::string toBytes(const void *p, size_t n) { return std::string((const char*)p, n); }
 size_t Preferences::putBytes(const char *key, const void *value, size_t len) { kv[key?key:""] = toBytes(value,len); dirty=true; return len; }
 size_t Preferences::putUChar(const char *k,uint8_t v){ return putBytes(k,&v,sizeof(v)); }
+size_t Preferences::putShort(const char *k,int16_t v){ return putBytes(k,&v,sizeof(v)); }
+size_t Preferences::putUShort(const char *k,uint16_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putInt(const char *k,int32_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putUInt(const char *k,uint32_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putLong(const char *k,int32_t v){ return putBytes(k,&v,sizeof(v)); }
+size_t Preferences::putULong(const char *k,uint32_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putULong64(const char *k,uint64_t v){ return putBytes(k,&v,sizeof(v)); }
 size_t Preferences::putBool(const char *k,bool v){ uint8_t b=v?1:0; return putBytes(k,&b,1); }
 size_t Preferences::putString(const char *k,const char *v){ std::string s=v?v:""; kv[k?k:""]=s; dirty=true; return s.size(); }
@@ -65,9 +68,12 @@ template<typename T> static T getT(const std::map<std::string,std::string>&kv,co
     auto it=kv.find(key?key:""); if(it==kv.end()||it->second.size()!=sizeof(T)) return def; T v; memcpy(&v,it->second.data(),sizeof(T)); return v;
 }
 uint8_t  Preferences::getUChar(const char *k,uint8_t d){ return getT(kv,k,d); }
+int16_t  Preferences::getShort(const char *k,int16_t d){ return getT(kv,k,d); }
+uint16_t Preferences::getUShort(const char *k,uint16_t d){ return getT(kv,k,d); }
 int32_t  Preferences::getInt(const char *k,int32_t d){ return getT(kv,k,d); }
 uint32_t Preferences::getUInt(const char *k,uint32_t d){ return getT(kv,k,d); }
 int32_t  Preferences::getLong(const char *k,int32_t d){ return getT(kv,k,d); }
+uint32_t Preferences::getULong(const char *k,uint32_t d){ return getT(kv,k,d); }
 uint64_t Preferences::getULong64(const char *k,uint64_t d){ return getT(kv,k,d); }
 bool     Preferences::getBool(const char *k,bool d){ auto it=kv.find(k?k:""); if(it==kv.end()||it->second.empty()) return d; return it->second[0]!=0; }
 size_t   Preferences::getString(const char *k,char *buf,size_t maxLen){

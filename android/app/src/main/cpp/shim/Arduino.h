@@ -113,6 +113,11 @@ static EspClass ESP;
 #define log_e(...) do{}while(0)
 #define log_w(...) do{}while(0)
 
+#include <stdlib.h>
+static inline void* ps_malloc(size_t n){ return malloc(n); }
+static inline void* ps_calloc(size_t n, size_t s){ return calloc(n,s); }
+static inline bool psramFound(){ return false; }
+
 #define IRAM_ATTR
 #define DRAM_ATTR
 #ifndef portTICK_PERIOD_MS
