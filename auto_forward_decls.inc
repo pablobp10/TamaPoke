@@ -288,4 +288,4 @@ void onTapRoute(int16_t x, int16_t y);
 const char *guestFriendName(uint64_t pid);
 void startEvent(uint8_t ev);
 void fpTrCancel(uint8_t why);
-int sportsRound();
+void sportsRound(uint8_t ev, PmdMon *mine, const char *mineName, const Athlete &a, PmdMon *theirs, const char *theirName, const Athlete &b, const char *title, bool together, const float *fixed);
