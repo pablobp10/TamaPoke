@@ -65,7 +65,7 @@ static bool gvOnCta(int16_t x, int16_t y) {
   return false;
 }
 
-static bool gvAlone() { return pet.isEgg() || pet.vacant || pet.questAway(); }
+bool gvAlone() { return pet.isEgg() || pet.vacant || pet.questAway(); }
 
 static void gvSprite(PmdMon &sprite, int16_t dex, uint8_t act, int x, int floorY, uint32_t t, uint8_t scale) {
   uint8_t use = fpCan(sprite, act);

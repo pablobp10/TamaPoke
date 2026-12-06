@@ -29,6 +29,7 @@ public:
     class iterator { public: JsonVariant operator*(){return JsonVariant();} iterator& operator++(){return *this;} bool operator!=(const iterator&)const{return false;} };
     iterator begin(){return iterator();} iterator end(){return iterator();} 
 };
+class JsonArrayConst : public JsonArray { public: };
 class JsonObject {
 public:
     bool isNull() const { return true; }

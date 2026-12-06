@@ -277,3 +277,6 @@ void toast(const char *m);
 const char *guestAbroadText(int16_t dex);
 bool guestAbroad(int16_t dex);
 bool outOnQuest(int16_t dex);
+
+bool gvAlone();
+void falling(uint32_t now, int n, const uint16_t *cols, int ncol, bool leaves);

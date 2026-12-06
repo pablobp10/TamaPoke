@@ -356,7 +356,7 @@ void onTap(int16_t x, int16_t y) {
   if (tapLayers() != antes && tapGuardSeq == seq) tapGuard(500);
 }
 
-static void onTapRoute(int16_t x, int16_t y) {
+void onTapRoute(int16_t x, int16_t y) {
   if (guestSceneOn()) { guestSceneTap(x, y); return; }
   // Serial.printf("TOUCH %d %d\n", x, y);  // diagnostico (silenciado: satura el log)
   if (pet.awaitingStarter()) {  // primera partida: elegir inicial
