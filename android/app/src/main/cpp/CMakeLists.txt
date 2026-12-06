@@ -15,7 +15,7 @@ add_library(tamapoke SHARED
     android_app.cpp
     stubs.cpp
     android_stubs.cpp
-    sdmon_stub.cpp
+    android_sdmon.cpp
     firmware_bundle.cpp
 
     # --- Original game logic (portable C++ modules) ---

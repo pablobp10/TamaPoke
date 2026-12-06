@@ -20,6 +20,8 @@ extern Arduino_GFX *gfx; // firmware global
 extern void androidSetTouch(int16_t x, int16_t y, bool down);
 extern void handleTouch();
 extern bool render();
+extern void ensureMon();
+void tamapoke_set_mons_root(const char *filesDir);
 
 static uint16_t rgb565(uint8_t r, uint8_t g, uint8_t b) {
     return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3));
@@ -52,12 +54,13 @@ static void drawFramePlaceholder() {
 }
 
 void app_init(const char *filesDir) {
-    (void)filesDir;
     if (g_inited) return;
+    tamapoke_set_mons_root(filesDir);
     g_gfx = new Arduino_GFX(g_w, g_h);
     g_gfx->begin();
     gfx = g_gfx; // wire firmware global to our framebuffer
     pet.begin();
+    ensureMon();
     if (!render()) drawFramePlaceholder();
     g_inited = true;
     LOGI("Pet loaded: species=%d age=%lu", (int)pet.speciesId, (unsigned long)pet.ageMinutes);
