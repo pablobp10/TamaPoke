@@ -15,13 +15,19 @@ public:
 class JsonVariant : public JsonVariantConst {
 public:
     JsonVariant operator[](const char*) { return JsonVariant(); }
+    JsonVariant operator[](int) { return JsonVariant(); }
     template<typename T> JsonVariant& operator=(T) { return *this; }
+    template<typename T> void add(T) {}
+    bool isNull() const { return true; }
 };
 class JsonArray {
 public:
     int size() const { return 0; }
     JsonVariantConst operator[](int) const { return JsonVariantConst(); }
+    JsonVariant operator[](int) { return JsonVariant(); }
     template<typename T> void add(T) {}
+    class iterator { public: JsonVariant operator*(){return JsonVariant();} iterator& operator++(){return *this;} bool operator!=(const iterator&)const{return false;} };
+    iterator begin(){return iterator();} iterator end(){return iterator();} 
 };
 class JsonObject {
 public:

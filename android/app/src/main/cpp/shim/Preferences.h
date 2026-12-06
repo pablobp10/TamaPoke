@@ -12,6 +12,7 @@ public:
     bool begin(const char *name, bool readOnly = false);
     void end();
     void clear();
+    bool remove(const char *key);
     bool isKey(const char *key);
 
     size_t putUChar(const char *key, uint8_t value);

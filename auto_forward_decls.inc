@@ -273,4 +273,7 @@ void stackchanService();
 const char *petName(char *buf, size_t n);
 StrId fruitUpMsg(uint8_t item);
 void toast(const char *m);
-void onTapRoute(int16_t x, int16_t y);
+
+const char *guestAbroadText(int16_t dex);
+bool guestAbroad(int16_t dex);
+bool outOnQuest(int16_t dex);

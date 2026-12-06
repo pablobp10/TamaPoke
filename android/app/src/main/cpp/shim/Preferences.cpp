@@ -48,6 +48,7 @@ void Preferences::save() {
 }
 
 void Preferences::clear() { kv.clear(); dirty = true; }
+bool Preferences::remove(const char *key) { auto it=kv.find(key?key:""); if(it==kv.end()) return false; kv.erase(it); dirty=true; return true; }
 bool Preferences::isKey(const char *key) { return kv.find(key ? key : "") != kv.end(); }
 
 static std::string toBytes(const void *p, size_t n) { return std::string((const char*)p, n); }

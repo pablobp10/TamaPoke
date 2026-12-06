@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-struct AccelerometerData { float x=0,y=0,z=0; };
+struct AccelerometerData { float x=0,y=0,z=0; float mps2=0; };
 class ImuDrv { public: bool begin(void*,int=0){return false;} };
 class SensorQMI8658 {
 public:

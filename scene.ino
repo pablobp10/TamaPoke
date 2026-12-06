@@ -694,7 +694,7 @@ static void leaf(int x, int y, int s, uint16_t c) {  // hoja (de arce, simplific
 }
 
 // hojas o confeti cayendo en bucle por la parte de arriba
-static void falling(uint32_t now, int n, const uint16_t *cols, int ncol, bool leaves) {
+void falling(uint32_t now, int n, const uint16_t *cols, int ncol, bool leaves) {
   for (int i = 0; i < n; i++) {
     int y = (int)((i * 113 + now * (30 + i % 4 * 9) / 1000) % WX_BOTTOM);
     int x = (int)((i * 79 + (int)(16 * sinf(now / 900.0f + i))) % 466);
