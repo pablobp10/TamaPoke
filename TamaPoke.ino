@@ -995,6 +995,7 @@ void loop() {
   // entre frames; 1 ms no se nota en el tactil (se lee cada 20 ms) y el frame no se retrasa
   if (!drewFrame) idleWait(pc);
 }
+#endif // TAMAPOKE_ANDROID loop
 
 // estado de consumo actual (ver power.h)
 PowerCtx powerCtx(uint32_t now) {
@@ -1049,6 +1050,10 @@ void updateBrightness(uint32_t now) {
 // 200 ms: despierta por el temporizador o por un toque (el INT del tactil baja). Con USB no, para
 // no perder el puerto serie de la tarjeta SD: se mira sin cache, por si se acaba de enchufar.
 void idleWait(PowerCtx c) {
+#ifdef TAMAPOKE_ANDROID
+  delay(idleDelayMs(c));
+  return;
+#else
   // no se duerme justo tras dibujar (el volcado DMA del frame sigue en marcha) ni con un aviso sonando
   // con "见面" abierto tampoco: la radio tiene que oir a la otra placa
   // ni con la radio aun encendida: la tarea de red la apaga en cuanto la placa puede dormir, y un
@@ -1083,5 +1088,5 @@ void idleWait(PowerCtx c) {
     return;
   }
   delay(idleDelayMs(c));
+#endif
 }
-#endif // TAMAPOKE_ANDROID loop

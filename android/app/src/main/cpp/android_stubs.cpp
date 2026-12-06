@@ -93,3 +93,27 @@ __attribute__((weak)) bool wifiHasCreds() { return false; }
 __attribute__((weak)) uint16_t phoneStepsCode() { return 0; }
 __attribute__((weak)) void netRadioTake() {}
 __attribute__((weak)) void netRadioGive() {}
+
+#include "link.h"
+#include "mailbox.h"
+#include "memoir.h"
+
+__attribute__((weak)) void linkStop() {}
+__attribute__((weak)) void wifiPortalStart(bool) {}
+__attribute__((weak)) void wifiPortalStop() {}
+__attribute__((weak)) void lkPanel(const char*, const char*, const char*) {}
+__attribute__((weak)) void openLink() {}
+__attribute__((weak)) void linkTap(int16_t, int16_t) {}
+__attribute__((weak)) void linkSwipe(int) {}
+__attribute__((weak)) void linkFriendsLoad() {}
+__attribute__((weak)) uint8_t linkFriendCount() { return 0; }
+static LinkFriend _dummyFriend{};
+__attribute__((weak)) const LinkFriend &linkFriendAt(uint8_t) { return _dummyFriend; }
+__attribute__((weak)) bool linkSendGame(uint8_t, uint8_t, const uint8_t*, uint16_t, bool) { return false; }
+
+__attribute__((weak)) bool farmPeek(int16_t, PetRec&) { return false; }
+__attribute__((weak)) void mailSyncSoon() {}
+__attribute__((weak)) bool mailFriendReady(uint64_t) { return false; }
+__attribute__((weak)) bool mailPopArrivalId(uint32_t) { return false; }
+__attribute__((weak)) int memoirCount() { return 0; }
+__attribute__((weak)) bool memoirGet(int, MemRec&) { return false; }
