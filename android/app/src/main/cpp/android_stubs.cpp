@@ -67,6 +67,7 @@ void powerReport() {}
 #include "phonesteps.h"
 
 
+
 #include "power.h"
 #include "weather.h"
 #include "farm.h"
@@ -74,16 +75,14 @@ void powerReport() {}
 #include "wifisync.h"
 #include "phonesteps.h"
 
-__attribute__((weak)) Weather weatherNow() { return Weather(); }
+__attribute__((weak)) Weather weatherNow() { Weather w; memset(&w,0,sizeof(w)); return w; }
 
 __attribute__((weak)) bool farmReady() { return false; }
-__attribute__((weak)) const PetRec &farmAt(int) { static PetRec r; return r; }
+__attribute__((weak)) const FarmEntry &farmAt(int) { static FarmEntry r; memset(&r,0,sizeof(r)); return r; }
 __attribute__((weak)) int farmCount() { return 0; }
 __attribute__((weak)) bool farmPut(Pet&, const PetRec&) { return false; }
 __attribute__((weak)) bool farmTake(Pet&, int16_t, PetRec&) { return false; }
-__attribute__((weak)) void farmLoad() {}
-__attribute__((weak)) bool farmSave() { return false; }
-__attribute__((weak)) bool farmBegins() { return false; }
+__attribute__((weak)) bool farmLoad(Pet&) { return false; }
 
 __attribute__((weak)) bool backupInfo(uint32_t &out) { out = 0; return false; }
 __attribute__((weak)) bool backupPetRec(PetRec&, uint32_t) { return false; }
@@ -94,7 +93,3 @@ __attribute__((weak)) bool wifiHasCreds() { return false; }
 __attribute__((weak)) const char *phoneStepsCode() { return ""; }
 __attribute__((weak)) bool netRadioTake() { return false; }
 __attribute__((weak)) void netRadioGive() {}
-
-__attribute__((weak)) PowerCtx powerCtx(uint32_t) { PowerCtx c; memset(&c,0,sizeof(c)); c.delayMs=100; return c; }
-__attribute__((weak)) uint32_t frameIntervalMs(const PowerCtx&) { return 100; }
-__attribute__((weak)) uint32_t idleDelayMs(const PowerCtx&) { return 100; }
